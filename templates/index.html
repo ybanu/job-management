@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-center mb-4 fw-bold">Available Jobs</h2>
+
+<div class="row">
+    {% for job in jobs %}
+    <div class="col-md-4 mb-4">
+        <div class="card p-3">
+            <h5 class="card-title">{{ job.title }}</h5>
+            <p class="card-text"><strong>Company:</strong> {{ job.company }}</p>
+            <p class="card-text"><strong>Location:</strong> {{ job.location }}</p>
+            <div class="d-flex justify-content-between">
+                <a href="/edit/{{ job.id }}" class="btn btn-sm btn-primary btn-custom">Edit</a>
+                <a href="/delete/{{ job.id }}" class="btn btn-sm btn-danger btn-custom">Delete</a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p class="text-center text-muted">No jobs available. Add one!</p>
+    {% endfor %}
+</div>
+{% endblock %}
